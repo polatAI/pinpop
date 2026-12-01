@@ -10,7 +10,7 @@ COPY frontend/ ./
 RUN pnpm build
 
 # ---------------------------------------------------------------- python environment
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -21,7 +21,7 @@ COPY backend/ ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable
 
 # ---------------------------------------------------------------- runtime
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     ENV=production \
